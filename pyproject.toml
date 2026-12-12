@@ -1,0 +1,15 @@
+[project]
+name = "comfyui-minimaxh3-director-offline"
+description = "Offline-ready, memory-guarded repackaging of ComfyUI_MiniMaxH3_Director with zero startup pip/network side effects and preflight RAM/VRAM OOM guards."
+version = "0.8.1"
+license = { file = "LICENSE" }
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/allenflux/comfyui-minimaxh3-director-offline"
+Upstream = "https://github.com/Songssx/ComfyUI-MiniMaxH3-TimelineDirector.git"
+
+[tool.comfy]
+PublisherId = "thirdparty"
+DisplayName = "ComfyUI_MiniMaxH3_Director (Offline)"
+Icon = ""
