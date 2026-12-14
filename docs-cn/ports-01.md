@@ -1,4 +1,4 @@
-# ComfyUI\_MiniMaxH3\_Director · 接线图册
+# MiniMax H3 Director · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[下一页](ports-02.md)
 
@@ -21,15 +21,7 @@
 
 工作流标识 `MiniMaxH3FiniteAudioTrimTail`　·　菜单 `MiniMax H3/Internal`
 
-```mermaid
-flowchart LR
-    N["MiniMax H3 Finite Audio Tail Trim (Internal)"]
-    A["audio · AUDIO<br/>overlap_frames · INT"] -->|必填| N
-    N -->|输出| Z["Trimmed Audio · AUDIO"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![MiniMax H3 Finite Audio Tail Trim (Internal) · 接线图](art/node-001.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -43,17 +35,7 @@ flowchart LR
 
 工作流标识 `MiniMaxH3FiniteLatentContinuation`　·　菜单 `MiniMax H3/Internal`
 
-```mermaid
-flowchart LR
-    N["MiniMax H3 Finite Latent Continuation (Internal)"]
-    A["positive · CONDITIONING<br/>target_latent · LATENT<br/>iteration · INT<br/>overlap_frames · INT<br/>另有 3 项"] -->|必填| N
-    B["previous_latent · LATENT<br/>previous_images · IMAGE<br/>vae · VAE<br/>audio_vae · VAE"] -->|可选| N
-    N -->|输出| Z["positive · CONDITIONING<br/>Target Latent · LATENT<br/>Actual Overlap Frames · INT<br/>Sampling Model · MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![MiniMax H3 Finite Latent Continuation (Internal) · 接线图](art/node-002.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -79,15 +61,7 @@ flowchart LR
 
 工作流标识 `MiniMaxH3FiniteOutputTrim`　·　菜单 `MiniMax H3/Internal`
 
-```mermaid
-flowchart LR
-    N["MiniMax H3 Finite Output Trim (Internal)"]
-    A["images · IMAGE<br/>audio · AUDIO<br/>output_frames · INT"] -->|必填| N
-    N -->|输出| Z["Trimmed Frames · IMAGE<br/>Trimmed Audio · AUDIO"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![MiniMax H3 Finite Output Trim (Internal) · 接线图](art/node-003.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -103,17 +77,7 @@ flowchart LR
 
 工作流标识 `MiniMaxH3FiniteSegmentFinalize`　·　菜单 `MiniMax H3/Internal`
 
-```mermaid
-flowchart LR
-    N["MiniMax H3 Finite Segment Finalize (Internal)"]
-    A["sampled_latent · LATENT<br/>images · IMAGE<br/>iteration · INT<br/>overlap_frames · INT<br/>另有 1 项"] -->|必填| N
-    B["audio · AUDIO<br/>accumulated_images · IMAGE"] -->|可选| N
-    N -->|输出| Z["Complete Latent · LATENT<br/>Deduplicated Frames · IMAGE<br/>Deduplicated Audio · AUDIO"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![MiniMax H3 Finite Segment Finalize (Internal) · 接线图](art/node-004.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -134,15 +98,7 @@ flowchart LR
 
 工作流标识 `MiniMaxH3LockAudioLatent`　·　菜单 `MiniMax H3/Internal`
 
-```mermaid
-flowchart LR
-    N["MiniMax H3 Lock Audio Latent (Internal)"]
-    A["target_latent · LATENT<br/>audio_latent · LATENT"] -->|必填| N
-    N -->|输出| Z["Locked AV Latent · LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![MiniMax H3 Lock Audio Latent (Internal) · 接线图](art/node-005.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -156,15 +112,7 @@ flowchart LR
 
 工作流标识 `MiniMaxH3LockedAudioMaster`　·　菜单 `MiniMax H3/Internal`
 
-```mermaid
-flowchart LR
-    N["MiniMax H3 Locked Audio Master (Internal)"]
-    A["finite_plan · MINIMAX_H3_FINITE_SEGMENT_PLAN"] -->|必填| N
-    N -->|输出| Z["Original Audio · AUDIO"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![MiniMax H3 Locked Audio Master (Internal) · 接线图](art/node-006.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -177,15 +125,7 @@ flowchart LR
 
 工作流标识 `MiniMaxH3LockedAudioSlice`　·　菜单 `MiniMax H3/Internal`
 
-```mermaid
-flowchart LR
-    N["MiniMax H3 Locked Audio Slice (Internal)"]
-    A["plan · MINIMAX_H3_TIMELINE_PLAN"] -->|必填| N
-    N -->|输出| Z["Locked Audio · AUDIO"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![MiniMax H3 Locked Audio Slice (Internal) · 接线图](art/node-007.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -198,15 +138,7 @@ flowchart LR
 
 工作流标识 `MiniMaxH3SilentAudioMaster`　·　菜单 `MiniMax H3/Internal`
 
-```mermaid
-flowchart LR
-    N["MiniMax H3 Silent Audio Master (Internal)"]
-    A["finite_plan · MINIMAX_H3_FINITE_SEGMENT_PLAN"] -->|必填| N
-    N -->|输出| Z["Silent Audio · AUDIO"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![MiniMax H3 Silent Audio Master (Internal) · 接线图](art/node-008.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -219,15 +151,7 @@ flowchart LR
 
 工作流标识 `MiniMaxH3SilentAudioSlice`　·　菜单 `MiniMax H3/Internal`
 
-```mermaid
-flowchart LR
-    N["MiniMax H3 Silent Audio Slice (Internal)"]
-    A["plan · MINIMAX_H3_TIMELINE_PLAN"] -->|必填| N
-    N -->|输出| Z["Silent Audio · AUDIO"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![MiniMax H3 Silent Audio Slice (Internal) · 接线图](art/node-009.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -240,15 +164,7 @@ flowchart LR
 
 工作流标识 `MiniMaxH3FiniteSegmentSampler`　·　菜单 `MiniMax H3/Long Video`
 
-```mermaid
-flowchart LR
-    N["MiniMax H3 Finite Segment Sampler"]
-    A["model · MODEL<br/>clip · CLIP<br/>vae · VAE<br/>audio_vae · VAE<br/>另有 6 项"] -->|必填| N
-    N -->|输出| Z["Last Sampled Latent · LATENT<br/>Merged Frames · IMAGE<br/>Merged Audio · AUDIO<br/>Sampling Status · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![MiniMax H3 Finite Segment Sampler · 接线图](art/node-010.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

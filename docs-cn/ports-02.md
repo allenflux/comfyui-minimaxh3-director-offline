@@ -1,4 +1,4 @@
-# ComfyUI\_MiniMaxH3\_Director · 接线图册
+# MiniMax H3 Director · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-01.md)　·　[下一页](ports-03.md)
 
@@ -21,15 +21,7 @@
 
 工作流标识 `MiniMaxH3FiniteLoopAccumulate`　·　菜单 `MiniMax H3/Long Video/Loop`
 
-```mermaid
-flowchart LR
-    N["MiniMax H3 Accumulate Loop Segment"]
-    A["finite_plan · MINIMAX_H3_FINITE_SEGMENT_PLAN<br/>loop_state · MINIMAX_H3_FINITE_LOOP_STATE<br/>sampled_latent · LATENT<br/>images · IMAGE<br/>另有 3 项"] -->|必填| N
-    N -->|输出| Z["Next Loop State · MINIMAX_H3_FINITE_LOOP_STATE<br/>Merged Frames · IMAGE<br/>Merged Audio · AUDIO"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![MiniMax H3 Accumulate Loop Segment · 接线图](art/node-011.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -50,15 +42,7 @@ flowchart LR
 
 工作流标识 `MiniMaxH3FiniteLoopOutput`　·　菜单 `MiniMax H3/Long Video/Loop`
 
-```mermaid
-flowchart LR
-    N["MiniMax H3 Finish Segment Loop"]
-    A["loop_state · MINIMAX_H3_FINITE_LOOP_STATE"] -->|必填| N
-    N -->|输出| Z["Last Sampled Latent · LATENT<br/>Merged Frames · IMAGE<br/>Merged Audio · AUDIO<br/>Loop Status · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![MiniMax H3 Finish Segment Loop · 接线图](art/node-012.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -74,15 +58,7 @@ flowchart LR
 
 工作流标识 `MiniMaxH3FiniteLoopInitialize`　·　菜单 `MiniMax H3/Long Video/Loop`
 
-```mermaid
-flowchart LR
-    N["MiniMax H3 Initialize Segment Loop"]
-    A["finite_plan · MINIMAX_H3_FINITE_SEGMENT_PLAN"] -->|必填| N
-    N -->|输出| Z["Initial Loop State · MINIMAX_H3_FINITE_LOOP_STATE<br/>Segment Count · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![MiniMax H3 Initialize Segment Loop · 接线图](art/node-013.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -96,15 +72,7 @@ flowchart LR
 
 工作流标识 `MiniMaxH3FiniteLoopPrepare`　·　菜单 `MiniMax H3/Long Video/Loop`
 
-```mermaid
-flowchart LR
-    N["MiniMax H3 Prepare Loop Segment"]
-    A["finite_plan · MINIMAX_H3_FINITE_SEGMENT_PLAN<br/>loop_state · MINIMAX_H3_FINITE_LOOP_STATE<br/>segment_plan · MINIMAX_H3_TIMELINE_PLAN<br/>positive · CONDITIONING<br/>另有 7 项"] -->|必填| N
-    N -->|输出| Z["Positive · CONDITIONING<br/>Sampling Latent · LATENT<br/>Sampling Model · MODEL<br/>Actual Overlap Frames · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![MiniMax H3 Prepare Loop Segment · 接线图](art/node-014.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -130,15 +98,7 @@ flowchart LR
 
 工作流标识 `MiniMaxH3FiniteLoopSegment`　·　菜单 `MiniMax H3/Long Video/Loop`
 
-```mermaid
-flowchart LR
-    N["MiniMax H3 Select Loop Segment"]
-    A["finite_plan · MINIMAX_H3_FINITE_SEGMENT_PLAN<br/>iteration_index · INT"] -->|必填| N
-    N -->|输出| Z["Segment Material Plan · MINIMAX_H3_TIMELINE_PLAN<br/>Segment Prompt · STRING<br/>Overlap Frames · INT<br/>Use Two-Stage Sampling · BOOLEAN<br/>另有 2 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![MiniMax H3 Select Loop Segment · 接线图](art/node-015.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -157,15 +117,7 @@ flowchart LR
 
 工作流标识 `MiniMaxH3PresetLoader`　·　菜单 `MiniMax H3/Presets`
 
-```mermaid
-flowchart LR
-    N["MiniMax H3 Local Preset Loader"]
-    A["preset_name · COMBO"] -->|必填| N
-    N -->|输出| Z["Preset Data · MINIMAX_H3_TIMELINE_PRESET<br/>Preset Name · STRING<br/>Preset Status · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![MiniMax H3 Local Preset Loader · 接线图](art/node-016.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -180,17 +132,7 @@ flowchart LR
 
 工作流标识 `MiniMaxH3PresetExporter`　·　菜单 `MiniMax H3/Presets`
 
-```mermaid
-flowchart LR
-    N["MiniMax H3 Preset Export"]
-    A["preset_name · STRING<br/>save_mode · COMBO"] -->|必填| N
-    B["material_plan · MINIMAX_H3_TIMELINE_PLAN<br/>segment_plan · MINIMAX_H3_FINITE_SEGMENT_PLAN"] -->|可选| N
-    N -->|输出| Z["Saved Folder · STRING<br/>Save Status · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![MiniMax H3 Preset Export · 接线图](art/node-017.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -209,17 +151,7 @@ flowchart LR
 
 工作流标识 `MiniMaxH3OmniPromptBridge`　·　菜单 `MiniMax-H3`
 
-```mermaid
-flowchart LR
-    N["MiniMax H3 Omni Media Prompt Bridge"]
-    A["media_bundle · MINIMAX_H3_OMNI_MEDIA_BUNDLE<br/>task · COMBO<br/>prompt · STRING<br/>model · COMBO<br/>另有 4 项"] -->|必填| N
-    B["options · H3_REWRITER_OPTIONS<br/>max_frames · INT<br/>bypass · BOOLEAN"] -->|可选| N
-    N -->|输出| Z["rewritten_prompt · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![MiniMax H3 Omni Media Prompt Bridge · 接线图](art/node-018.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -242,17 +174,7 @@ flowchart LR
 
 工作流标识 `MiniMaxH3TimelinePlanner`　·　菜单 `model/conditioning/minimax`
 
-```mermaid
-flowchart LR
-    N["MiniMax H3 Material Planner"]
-    A["width · INT<br/>height · INT<br/>generation_seconds · FLOAT<br/>timeline_data · STRING"] -->|必填| N
-    B["import_preset · MINIMAX_H3_TIMELINE_PRESET<br/>prompt_index · INT"] -->|可选| N
-    N -->|输出| Z["Material Plan · MINIMAX_H3_TIMELINE_PLAN<br/>Omni Media Bundle · MINIMAX_H3_OMNI_MEDIA_BUNDLE<br/>Segment Plan · MINIMAX_H3_FINITE_SEGMENT_PLAN"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![MiniMax H3 Material Planner · 接线图](art/node-019.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -272,15 +194,7 @@ flowchart LR
 
 工作流标识 `MiniMaxH3TimelineEncoder`　·　菜单 `model/conditioning/minimax`
 
-```mermaid
-flowchart LR
-    N["MiniMax H3 Plan Encoder"]
-    A["clip · CLIP<br/>vae · VAE<br/>audio_vae · VAE<br/>plan · MINIMAX_H3_TIMELINE_PLAN<br/>另有 2 项"] -->|必填| N
-    N -->|输出| Z["positive · CONDITIONING<br/>LATENT<br/>Merged Video Audio · AUDIO<br/>Merged Standalone Audio · AUDIO"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![MiniMax H3 Plan Encoder · 接线图](art/node-020.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

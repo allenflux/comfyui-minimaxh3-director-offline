@@ -1,4 +1,4 @@
-# ComfyUI\_MiniMaxH3\_Director · 接线图册
+# MiniMax H3 Director · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-02.md)
 
@@ -13,15 +13,7 @@
 
 工作流标识 `MiniMaxH3TimelineDirector`　·　菜单 `model/conditioning/minimax`
 
-```mermaid
-flowchart LR
-    N["MiniMax H3 Timeline Director"]
-    A["clip · CLIP<br/>vae · VAE<br/>audio_vae · VAE<br/>prompt · STRING<br/>另有 5 项"] -->|必填| N
-    N -->|输出| Z["positive · CONDITIONING<br/>LATENT<br/>Merged Video Audio · AUDIO<br/>Merged Standalone Audio · AUDIO"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![MiniMax H3 Timeline Director · 接线图](art/node-021.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -45,17 +37,7 @@ flowchart LR
 
 工作流标识 `MiniMaxH3TimelineSelfLiftSampler`　·　菜单 `selflift`
 
-```mermaid
-flowchart LR
-    N["MiniMax H3 Two-Stage Sampler"]
-    A["model · MODEL<br/>positive · CONDITIONING<br/>negative · CONDITIONING<br/>vae · VAE<br/>另有 11 项"] -->|必填| N
-    B["model_hires · MODEL<br/>highres_tiling · BOOLEAN"] -->|可选| N
-    N -->|输出| Z["LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![MiniMax H3 Two-Stage Sampler · 接线图](art/node-022.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
